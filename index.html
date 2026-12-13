@@ -1,0 +1,1427 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lee con Sentido · Tu voz, a tu ritmo</title>
+<meta name="description" content="Practica lectura en voz alta con pausas, ejemplos de audio y ejercicios de comprensión.">
+<script>
+/* Modo claro u oscuro: se decide antes de pintar la página para evitar un parpadeo */
+(function(){try{var t=localStorage.getItem('lcs-theme');if(t!=='dark')t='light';document.documentElement.dataset.theme=t}catch(e){}})();
+</script>
+<style>
+:root{color-scheme:light;--ink:#253b35;--green:#285e4a;--btn:#285e4a;--btn-hover:#1b4938;--mint:#edf4e9;--paper:#faf9f5;--card:#fff;--head:#fffdf9;--muted:#737b72;--line:#e1e5dc;--hover:#f1f5ee;--note:#f0eddf;--step:#f0f2e9;--hl:#fff0d5;--hl-ink:#bc722b;--hl-period:#dcecdc;--orn:#9aab8e;--active-line:#adc6ad;--speak:#ffe08a;--speak-ink:#3a2a00;--ok:#dcefdc;--bad:#f7dcd6;--warn:#b3361f}
+:root[data-theme="dark"]{color-scheme:dark;--ink:#e7efe9;--green:#8fd0ac;--btn:#2f7a5f;--btn-hover:#3a8f70;--mint:#25362f;--paper:#141a18;--card:#1c2421;--head:#18201d;--muted:#9aa89f;--line:#2f3a35;--hover:#26332d;--note:#2b2a22;--step:#212b26;--hl:#4a3a1c;--hl-ink:#f0b46b;--hl-period:#27432f;--orn:#6f8a74;--active-line:#4c7a62;--speak:#7a5d12;--speak-ink:#fff4d6;--ok:#24402f;--bad:#4a2a25;--warn:#ff8f78}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px system-ui,sans-serif}
+button,select,textarea,input{font:inherit}
+select,textarea,input[type=text]{background:var(--card);color:var(--ink)}
+button,.btn{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:12px 18px}
+.btn{display:inline-block;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--green);background:var(--hover)}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:var(--btn);color:#fff;border-color:var(--btn)}
+.primary:hover{background:var(--btn-hover);color:#fff;border-color:var(--btn-hover)}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--btn);color:#fff;padding:10px 16px;border-radius:8px;z-index:20}
+.skip:focus{left:8px}
+header{min-height:84px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 6%;background:var(--head)}
+.brand{display:flex;gap:12px;align-items:center;font-weight:750;font-size:20px}
+.logo{display:grid;place-items:center;background:var(--btn);color:#fff;width:40px;height:40px;border-radius:12px;font-family:Georgia;font-size:28px}
+nav{display:flex;gap:10px}
+nav button{border:0;background:transparent;color:var(--muted)}
+nav button.active{background:var(--mint);color:var(--green);font-weight:650}
+.controls{display:flex;gap:10px;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;padding:8px 12px;background:transparent;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--mint);color:var(--green);font-weight:700}
+.iconbtn{padding:8px 12px;font-size:16px}
+main{max-width:1180px;margin:auto;padding:42px 28px}
+main:focus{outline:none}
+.eyebrow{color:var(--green);font-size:12px;letter-spacing:2px;font-weight:750;text-transform:uppercase}
+h1{font:normal 45px/1.15 Georgia,serif;margin:12px 0}
+h1 em{color:var(--green)}
+.intro{color:var(--muted);font-size:16px;line-height:1.7;margin:0}
+.top{display:flex;justify-content:space-between;gap:24px;align-items:center;margin-bottom:32px}
+.note{background:var(--note);border-radius:15px;padding:19px 22px;max-width:270px;line-height:1.6;font-size:13px}
+.workspace{display:grid;grid-template-columns:255px 1fr;gap:24px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.side h2{font-size:15px;margin-top:0}
+.prog{margin-bottom:14px}
+.pbar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:7px}
+.pbar span{display:block;height:100%;width:0;background:var(--btn);transition:width .3s}
+.lesson{display:block;text-align:left;width:100%;margin:8px 0;padding:15px}
+.lesson.active{background:var(--mint);border-color:var(--active-line)}
+.lesson small{display:block;margin-top:7px;color:var(--muted)}
+.lesson small.done{color:var(--green);font-weight:600;margin-top:4px}
+.tip{border-top:1px solid var(--line);padding-top:20px;margin-top:23px;font-size:13px;line-height:1.8;color:var(--muted)}
+.tag{display:inline-block;background:var(--mint);color:var(--green);font-size:11px;font-weight:700;padding:6px 10px;border-radius:20px}
+.readerhead{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.reader h2{font:normal 29px Georgia;margin:12px 0}
+.meta{font-size:12px;color:var(--muted)}
+.tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-block:1px solid var(--line);margin-top:22px;padding:15px 0;font-size:13px}
+.tools label{display:flex;align-items:center;gap:7px}
+.tools select{border:1px solid var(--line);border-radius:7px;padding:5px}
+.fontctl{display:flex;gap:6px;margin-left:auto}
+.fontctl button{padding:5px 10px}
+.rbar{height:5px;background:var(--line);border-radius:5px;margin-top:16px;overflow:hidden}
+.rbar span{display:block;height:100%;width:0;background:var(--btn);transition:width .2s}
+.reading{font:24px/2.05 Georgia,serif;padding:14px 0 15px;min-height:240px;white-space:pre-wrap}
+.w.speaking{background:var(--speak);color:var(--speak-ink);border-radius:5px;box-shadow:0 0 0 2px var(--speak)}
+.punct{color:var(--hl-ink);background:var(--hl);border-radius:4px;padding:0 2px;font-weight:bold}
+.period{color:var(--green);background:var(--hl-period)}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--muted);padding-bottom:24px}
+.legend b{padding:3px 8px;margin-right:5px}
+.speakmark{background:var(--speak);color:var(--speak-ink);border-radius:4px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.recordbox{margin-top:20px;background:var(--paper);border-radius:12px;padding:17px}
+.expo{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px;font-size:13px}
+.expo select{border:1px solid var(--line);border-radius:7px;padding:5px}
+.recordtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.time{font-variant-numeric:tabular-nums;font-size:20px}
+.time.warn{color:var(--warn);font-weight:700}
+.status{font-size:13px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+audio{width:100%;margin-top:12px}
+.review{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.pace{font-weight:650;margin:0 0 4px;line-height:1.6}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:10px 14px}
+legend{font-size:13px;color:var(--muted);padding:0 6px}
+fieldset label{display:block;margin:6px 0}
+.review input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0 14px}
+.bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.step{padding:22px;background:var(--step);border-radius:15px}
+.step span{font:26px Georgia;color:var(--orn)}
+.step h3{font-size:14px;margin:10px 0 6px}
+.step p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+footer{text-align:center;color:var(--muted);padding:30px;font-size:12px}
+textarea{width:100%;min-height:190px;border:1px solid var(--line);border-radius:10px;padding:16px;line-height:1.7}
+.hidden{display:none!important}
+.quiz{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}
+.qitem{margin:18px 0}
+.qitem h3{font-size:16px;margin:10px 0 12px}
+.answers{display:flex;gap:8px;flex-wrap:wrap}
+.answers button.right{background:var(--ok);border-color:var(--green)}
+.answers button.wrong{background:var(--bad);opacity:.75;text-decoration:line-through}
+.answers button[aria-disabled="true"]{cursor:default}
+.feedback{line-height:1.6;margin:10px 0 0;min-height:1.4em}
+.score{font-weight:700;color:var(--green)}
+.upload{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 14px;font-size:13px}
+.upload input[type=file]{max-width:100%}
+.guided{border:1px dashed var(--active-line);background:var(--mint);border-radius:14px;padding:16px 18px;margin:0 0 22px}
+.guidedtop{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.guided .pbar{margin:10px 0 4px}
+.guided .qitem h3{font-size:15px}
+.aibox{margin-top:14px;font-size:13px}
+.aibox summary{cursor:pointer;color:var(--green);font-weight:650}
+.aibox label{display:block;margin:10px 0 4px}
+.aibox input{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.aibox .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.aistate{font-size:12px;color:var(--muted);margin-top:6px}
+.historyhead{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.historyitem{border-bottom:1px solid var(--line);padding:18px 0}
+.historyitem h3{margin:0 0 6px;font-size:16px;display:flex;gap:10px;align-items:center}
+.historyitem .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.hnote{margin-top:6px;font-size:13px}
+.empty{text-align:center;padding:65px 20px;color:var(--muted)}
+.guide{max-width:780px;line-height:1.9}
+.guide h2{font-family:Georgia}
+.guide li{margin-bottom:12px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:10px;max-width:90vw;z-index:30;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#toast:empty{display:none}
+@media(prefers-reduced-motion:reduce){.rbar span,.pbar span{transition:none}}
+@media(max-width:1100px){.hide-sm{display:none}}
+@media(max-width:800px){header{padding:12px 20px;flex-wrap:wrap;gap:12px}nav{gap:0}nav button{padding:10px}.brand{font-size:17px}main{padding:30px 18px}h1{font-size:36px}.top{display:block}.note{display:none}.workspace{grid-template-columns:1fr}.side{padding:16px}.side h2{margin-bottom:12px}.lesson{display:inline-block;width:calc(50% - 6px);vertical-align:top;margin:3px}.tip{display:none}.reader{padding:20px}.reading{font-size:21px}.bottom{grid-template-columns:1fr}.readerhead{align-items:flex-start}.recordtop{flex-wrap:wrap}.fontctl{margin-left:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
+<header>
+  <div class="brand"><span class="logo" aria-hidden="true">“</span><span data-i18n="brand">Lee con Sentido</span></div>
+  <nav data-i18n-label="navLabel" aria-label="Navegación principal">
+    <button class="active" data-view="practice" aria-current="page" data-i18n="nPractice">Practicar</button>
+    <button data-view="history" data-i18n="nHistory">Mis prácticas</button>
+    <button data-view="guide" data-i18n="nGuide">Guía de lectura</button>
+  </nav>
+  <div class="controls">
+    <span class="tag hide-sm" data-i18n="tag">UN PASO A LA VEZ</span>
+    <div class="seg" role="group" data-i18n-label="langLabel" aria-label="Idioma">
+      <button data-lang="es" aria-pressed="true">ES</button>
+      <button data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button id="theme" class="iconbtn" aria-label="Cambiar a modo oscuro">☾</button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section id="practice">
+  <div class="top">
+    <div>
+      <div class="eyebrow" data-i18n="eyebrow"></div>
+      <h1 data-i18n-html="h1"></h1>
+      <p class="intro" data-i18n="intro"></p>
+    </div>
+    <div class="note" data-i18n-html="note"></div>
+  </div>
+
+  <div class="workspace">
+    <aside class="panel side">
+      <h2 data-i18n="choose"></h2>
+      <div class="prog"><div class="meta" id="progText"></div><div class="pbar"><span id="progFill"></span></div></div>
+      <div id="lessons"></div>
+      <div class="tip"><strong data-i18n="tipTitle"></strong><br><span data-i18n="tipText"></span></div>
+    </aside>
+
+    <article class="panel reader">
+      <div class="readerhead">
+        <div><span class="tag" id="level"></span><h2 id="title"></h2><span class="meta" id="meta"></span></div>
+        <span style="font-size:32px;color:var(--orn)" aria-hidden="true">❧</span>
+      </div>
+
+      <div id="custom" class="hidden">
+        <div class="upload">
+          <label for="fileIn"><strong data-i18n="uploadLabel"></strong></label>
+          <input type="file" id="fileIn" accept=".txt,.pdf,.docx,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+          <span class="meta" data-i18n="uploadHint"></span>
+        </div>
+        <label for="customtext" data-i18n="customLabel"></label>
+        <textarea id="customtext" maxlength="20000" data-i18n-ph="customPh"></textarea>
+        <button id="useText" data-i18n="useText"></button>
+      </div>
+
+      <div class="tools">
+        <label><input type="checkbox" id="highlight" checked> <span data-i18n="hlSigns"></span></label>
+        <label><input type="checkbox" id="follow" checked> <span data-i18n="followVoice"></span></label>
+        <label><input type="checkbox" id="guidedOn"> <span data-i18n="guidedOn"></span></label>
+        <label for="qPer"><span data-i18n="qPer"></span>
+          <select id="qPer">
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+          </select>
+        </label>
+        <label for="speed"><span data-i18n="voice"></span>
+          <select id="speed">
+            <option value="0.8" data-i18n="spSlow"></option>
+            <option value="1" data-i18n="spNormal"></option>
+            <option value="0.65" data-i18n="spVerySlow"></option>
+          </select>
+        </label>
+        <label for="voicePick"><span data-i18n="whichVoice"></span>
+          <select id="voicePick"></select>
+        </label>
+        <span class="fontctl" role="group" data-i18n-label="fontGroup" aria-label="Tamaño de letra">
+          <button id="fontDown" data-i18n-label="fontDown" aria-label="Letra más pequeña">A−</button>
+          <button id="fontReset" data-i18n="fontNormal">Normal</button>
+          <button id="fontUp" data-i18n-label="fontUp" aria-label="Letra más grande">A+</button>
+        </span>
+      </div>
+
+      <div id="guided" class="guided hidden">
+        <div class="guidedtop">
+          <strong id="partLabel"></strong>
+          <span class="meta" data-i18n="guidedHint"></span>
+        </div>
+        <div class="pbar"><span id="partFill"></span></div>
+        <details class="aibox" id="aibox">
+          <summary data-i18n="aiTitle"></summary>
+          <p class="meta" data-i18n-html="aiHelp"></p>
+          <label for="aiKey" data-i18n="aiKey"></label>
+          <input type="password" id="aiKey" autocomplete="off" spellcheck="false">
+          <label for="aiModel" data-i18n="aiModel"></label>
+          <input type="text" id="aiModel" spellcheck="false">
+          <div class="row">
+            <button id="aiSave" class="primary" data-i18n="aiSave"></button>
+            <button id="aiClear" data-i18n="aiClear"></button>
+          </div>
+          <p class="meta" data-i18n="aiWarn"></p>
+        </details>
+        <p id="aiState" class="aistate"></p>
+      </div>
+
+      <div class="rbar" id="rbar" role="progressbar" data-i18n-label="barLabel" aria-label="Avance de la voz de ejemplo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="rfill"></span></div>
+      <div id="reading" class="reading"></div>
+
+      <div id="partBox" class="guided hidden">
+        <div class="actions">
+          <button id="partDone" class="primary" data-i18n="partDone"></button>
+        </div>
+        <div id="partQs"></div>
+        <p id="partMsg" class="feedback" role="status"></p>
+        <div class="actions">
+          <button id="partAgain" class="hidden" data-i18n="partAgain"></button>
+          <button id="partNext" class="primary hidden"></button>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span><b class="punct">,</b><span data-i18n="legComma"></span></span>
+        <span><b class="punct period">.</b><span data-i18n="legPeriod"></span></span>
+        <span><b class="speakmark">abc</b><span data-i18n="legSpeak"></span></span>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="listen" data-i18n="listen"></button>
+        <button id="stopVoice" data-i18n="stopVoice"></button>
+      </div>
+
+      <div class="recordbox">
+        <div class="expo">
+          <label for="limit"><strong data-i18n="expoLabel"></strong>
+            <select id="limit">
+              <option value="0" data-i18n="noLimit"></option>
+              <option value="60">1 min</option>
+              <option value="120">2 min</option>
+              <option value="180">3 min</option>
+              <option value="300">5 min</option>
+            </select>
+          </label>
+          <span class="meta" data-i18n="expoHint"></span>
+        </div>
+        <div class="recordtop">
+          <div><strong data-i18n="yourTurn"></strong><div class="meta" style="margin-top:5px" data-i18n="yourTurnSub"></div></div>
+          <span id="timer" class="time">00:00</span>
+          <button id="record"></button>
+        </div>
+        <p id="status" class="status" role="status"></p>
+        <audio id="playback" controls class="hidden" data-i18n-label="myRec" aria-label="Tu grabación"></audio>
+
+        <div id="review" class="review hidden">
+          <p id="pace" class="pace"></p>
+          <p class="meta" data-i18n="paceNote"></p>
+          <fieldset>
+            <legend data-i18n="selfCheck"></legend>
+            <label><input type="checkbox" id="ckPause"> <span data-i18n="ckPause"></span></label>
+            <label><input type="checkbox" id="ckClear"> <span data-i18n="ckClear"></span></label>
+            <label><input type="checkbox" id="ckPace"> <span data-i18n="ckPace"></span></label>
+          </fieldset>
+          <label for="note" data-i18n="noteLabel"></label>
+          <input type="text" id="note" maxlength="80" data-i18n-ph="notePh">
+          <div class="actions">
+            <button id="save" class="primary" data-i18n="save"></button>
+            <a id="download" class="btn" href="#" data-i18n="download"></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz" id="quiz">
+        <span class="eyebrow" data-i18n="quizEyebrow"></span>
+        <div id="qlist"></div>
+        <p id="score" class="score" role="status"></p>
+      </div>
+    </article>
+  </div>
+
+  <div class="bottom">
+    <div class="step"><span>01</span><h3 data-i18n="s1t"></h3><p data-i18n="s1p"></p></div>
+    <div class="step"><span>02</span><h3 data-i18n="s2t"></h3><p data-i18n="s2p"></p></div>
+    <div class="step"><span>03</span><h3 data-i18n="s3t"></h3><p data-i18n="s3p"></p></div>
+  </div>
+</section>
+
+<section id="history" class="hidden">
+  <div class="historyhead">
+    <div>
+      <div class="eyebrow" data-i18n="hEyebrow"></div>
+      <h1 data-i18n="hTitle"></h1>
+      <p class="intro" data-i18n="hIntro"></p>
+    </div>
+    <button id="exportCsv" data-i18n="exportCsv" disabled></button>
+  </div>
+  <div class="panel" id="historyList" style="margin-top:26px"></div>
+</section>
+
+<section id="guide" class="hidden">
+  <div class="eyebrow" data-i18n="gEyebrow"></div>
+  <h1 data-i18n="gTitle"></h1>
+  <div class="panel guide" data-i18n-html="guideBody"></div>
+</section>
+
+</main>
+<footer data-i18n="footer"></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const READING=$('reading');
+const PUNCT=/[,.!?¿¡;:]/, END=/[.!?]/;
+const LANGS={es:{voice:'es-MX',locale:'es-MX',pace:[100,130]},en:{voice:'en-US',locale:'en-US',pace:[120,150]}};
+
+/* Guardado simple en el navegador (si está bloqueado, la página sigue funcionando) */
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+};
+
+/* ============ TEXTOS DE LA PÁGINA (ES / EN) ============ */
+/*T-START*/
+const T={
+es:{
+pageTitle:'Lee con Sentido · Tu voz, a tu ritmo',
+metaDesc:'Practica lectura en voz alta con pausas, ejemplos de audio y ejercicios de comprensión.',
+skip:'Saltar al contenido',brand:'Lee con Sentido',tag:'UN PASO A LA VEZ',navLabel:'Navegación principal',
+nPractice:'Practicar',nHistory:'Mis prácticas',nGuide:'Guía de lectura',
+langLabel:'Idioma',toDark:'Cambiar a modo oscuro',toLight:'Cambiar a modo claro',
+eyebrow:'Tu espacio para encontrar tu voz',
+h1:'Lee con calma.<br><em>Comunica con sentido.</em>',
+intro:'Practica tus pausas, escucha tu voz y dale vida a cada palabra.',
+note:'✦ &nbsp; No se trata de leer más rápido.<br>Se trata de que cada idea se entienda.',
+choose:'Elige tu lectura',tipTitle:'Una pequeña ayuda',
+tipText:'Antes de empezar, respira y revisa los signos. Las pausas dependen del sentido del texto, no de contar segundos.',
+progress:(a,b)=>`Llevas ${a} de ${b} lecturas practicadas`,
+notPracticed:'Sin practicar',
+practiced:n=>n===1?'✓ Practicada 1 vez':`✓ Practicada ${n} veces`,
+customLabel:'Pega un texto para practicar',customPh:'Escribe aquí tu lectura o el texto de tu exposición…',useText:'Usar este texto',
+words:n=>`${n} palabras`,readAloud:'Lectura en voz alta',customMeta:'Prepara tu próxima exposición',
+hlSigns:'Resaltar signos',followVoice:'Seguir la voz',voice:'Voz de ejemplo',
+spSlow:'Pausada',spNormal:'Normal',spVerySlow:'Muy pausada',
+fontGroup:'Tamaño de letra',fontDown:'Letra más pequeña',fontUp:'Letra más grande',fontNormal:'Normal',
+barLabel:'Avance de la voz de ejemplo',
+legComma:'Pausa dentro de una idea',legPeriod:'Cierre de una idea',legSpeak:'Palabra que suena',
+listen:'▷ \u00a0 Escuchar ejemplo',stopVoice:'□ \u00a0 Detener audio',
+expoLabel:'Modo exposición',noLimit:'Sin límite',
+expoHint:'Si eliges un tiempo, habrá una cuenta de 3, 2, 1 y el reloj bajará hasta cero.',
+yourTurn:'Ahora es tu turno',yourTurnSub:'Lee en voz alta y escúchate después.',
+rec:'● \u00a0 Grabar mi lectura',recAgain:'● \u00a0 Grabar de nuevo',stopRec:'■ \u00a0 Detener grabación',cancel:'✕ \u00a0 Cancelar',
+myRec:'Tu grabación',
+idle:'Tu micrófono solo se activa al pulsar Grabar. El audio se queda en este navegador.',
+getReady:'Prepárate. La grabación empieza al terminar la cuenta.',
+recording:'Grabando… Lee con calma. La grabación se detiene a los 5 minutos.',
+recordingLimit:n=>`Grabando… Tienes ${n} min para leer. El reloj baja hasta cero.`,
+timeUp:'Se acabó el tiempo. Escucha tu lectura y revisa cómo te fue.',
+recDone:'Escucha tu lectura: ¿las pausas ayudan a entender las ideas? Puedes guardarla o volver a intentarlo.',
+canceled:'Grabación cancelada.',
+noRec:'La grabación no está disponible en este navegador. Puedes practicar leyendo en voz alta.',
+addText:'Añade un texto antes de grabar.',
+noMic:'No se pudo acceder al micrófono. Revisa el permiso del navegador y vuelve a intentarlo.',
+writeFirst:'Primero escribe un texto y pulsa Usar este texto.',
+noVoice:'Tu navegador no dispone de lectura de ejemplo.',
+voiceFail:'No se pudo reproducir la voz de ejemplo. Prueba otra vez en tu navegador.',
+stopFirst:'Detén la grabación antes de cambiar de lectura o de idioma.',
+noDb:'No se pudo guardar. Descarga tu audio para conservarlo.',
+saved:'✓ Práctica guardada en este navegador.',
+noSpace:'No hay espacio para guardar. Descarga tu grabación.',
+dbError:'El historial no está disponible. Puedes descargar tus grabaciones.',
+paceLine:(w,lo,hi)=>`Tu ritmo: ${w} palabras por minuto. Un ritmo cómodo está entre ${lo} y ${hi}.`,
+paceOk:'Estás dentro de ese rango.',
+paceFast:'Vas un poco rápido: quien te escucha tiene menos tiempo para entender cada idea.',
+paceSlow:'Vas un poco lento. Si quieres más fluidez, respira solo en las comas y los puntos.',
+paceNote:'El ritmo se calcula con todas las palabras del texto y la duración de tu grabación.',
+selfCheck:'Revisa tu lectura',ckPause:'Hice pausas con sentido',ckClear:'Se entendió mi voz',ckPace:'Mi ritmo fue cómodo',
+noteLabel:'Nota o etiqueta (opcional)',notePh:'Ej.: para la exposición del lunes',
+save:'Guardar práctica',savedBtn:'✓ Guardada',download:'Descargar audio',
+quizEyebrow:'Comprender también es leer',kLit:'Literal',kInf:'Inferencia',
+ok:'✓ Correcto.',retry:'Todavía no. Revisa la lectura e inténtalo otra vez.',
+score:(a,b)=>`Acertaste ${a} de ${b} a la primera.`,
+s1t:'Escucha y observa',s1p:'Fíjate en los signos y escucha la lectura de ejemplo.',
+s2t:'Dale tu propia voz',s2p:'Respira, lee y grábate a tu ritmo. Puedes volver a intentarlo.',
+s3t:'Escúchate y reflexiona',s3p:'¿Las ideas se entendieron? ¿Hiciste pausas con sentido?',
+hEyebrow:'Tu camino, a tu ritmo',hTitle:'Mis prácticas',
+hIntro:'Tus grabaciones se guardan en este navegador y dispositivo.',
+exportCsv:'Exportar resumen (CSV)',
+emptyHist:'Aún no hay grabaciones.<br>Tu primera práctica puede empezar hoy.',
+noHistory:'El historial todavía no está disponible.',
+secondsUnit:n=>`${n} segundos`,wpmUnit:'palabras/min',
+del:'Eliminar',confirmDel:'¿Eliminar esta práctica?',yesDel:'Sí, eliminar',no:'Cancelar',noteShort:'Nota',
+fileName:'mi-lectura',csvName:'mis-practicas.csv',
+csvHead:['Fecha','Idioma','Lectura','Segundos','Palabras','Palabras por minuto','Pausas con sentido','Voz clara','Ritmo cómodo','Nota'],
+yes:'Sí',
+gEyebrow:'Pequeñas pausas, grandes diferencias',gTitle:'Una guía para leer con sentido',
+guideBody:`<h2>La puntuación te orienta</h2><ul>
+<li><strong>La coma (,)</strong> organiza elementos y partes de una oración. Puede sugerir una pausa breve; escucha cómo se relacionan las palabras.</li>
+<li><strong>El punto (.)</strong> cierra una idea. Haz una pausa que permita entenderla antes de continuar.</li>
+<li><strong>Los signos ¿? y ¡!</strong> orientan la intención y la entonación. No necesitas gritar: expresa el sentido.</li></ul>
+<h2>Prueba la diferencia</h2><p>«No, queremos comer».<br>«No queremos comer».</p>
+<p>La coma cambia el significado. Lee ambas frases y piensa qué expresa cada una.</p>
+<h2>Antes, durante y después</h2><p>Revisa el texto antes de leer. Respira en lugares que tengan sentido y evita correr para terminar. Al escucharte, identifica una sola cosa que quieras mejorar y vuelve a practicar.</p>
+<h2>Tu ritmo</h2><p>El ritmo se mide en palabras por minuto. Para leer en voz alta en español, entre 100 y 130 es un rango cómodo para la mayoría. Si vas más rápido, quien te escucha tiene menos tiempo para entender cada idea.</p>
+<h2>Modo exposición</h2><p>Elige un tiempo antes de grabar. Verás una cuenta de 3, 2, 1 y después el reloj bajará hasta cero. Así practicas para que tu exposición quepa en el tiempo que te den.</p>
+<p>La voz de ejemplo es sintética y depende de las voces disponibles en tu navegador. El resaltado de la palabra que suena solo funciona si tu navegador lo permite. Esta versión permite practicar y autoevaluarte; no califica automáticamente tu pronunciación ni tus pausas.</p>`,
+uploadLabel:'Sube un archivo que te interese',uploadHint:'.txt, .pdf o .docx',
+fileReading:'Leyendo el archivo…',fileOk:n=>`Archivo cargado: ${n}.`,fileEmpty:'El archivo no tiene texto que se pueda leer. Si es un PDF escaneado (una foto), copia el texto a mano.',
+fileFail:'No se pudo abrir el archivo. Prueba con otro o pega el texto.',fileType:'Ese tipo de archivo no se puede usar. Elige .txt, .pdf o .docx.',
+fileCut:n=>`El texto era muy largo: se usarán las primeras ${n} letras.`,libFail:'No se pudo cargar la herramienta para leer el archivo. Revisa tu conexión a internet.',
+guidedOn:'Leer por partes',qPer:'Preguntas por parte',
+guidedHint:'Lee la parte, contesta y después sigue.',
+partOf:(a,b)=>`Parte ${a} de ${b}`,
+partDone:'✓ \u00a0 Ya leí esta parte',partAgain:'↺ \u00a0 Volver a leer esta parte',
+partNext:'Seguir con la siguiente parte →',partFinish:'Terminar lectura',
+partLoading:'Preparando preguntas sobre lo que leíste…',
+partAllOk:'¡Bien! Entendiste esta parte.',partSome:'Ya terminaste. Hubo respuestas difíciles: si quieres, vuelve a leer la parte antes de seguir.',
+partEnd:'Terminaste toda la lectura. Leíste parte por parte y comprobaste lo que entendiste.',
+partEndQuiz:'Terminaste las partes. Ahora contesta las preguntas de toda la lectura.',
+selfQs:['¿Podrías contar con tus palabras de qué trató esta parte?','¿Hubo alguna palabra o frase que no entendiste?','¿Qué crees que pasará o se dirá después?'],
+selfAns:[['Sí',1],['Más o menos',0],['No',0]],selfAns2:[['No, entendí todo',1],['Sí, alguna',0],['Sí, varias',0]],selfAns3:[['Tengo una idea',1],['No estoy seguro',0]],
+selfBad:'Vuelve a leer la parte con calma antes de seguir.',selfOk:'Bien. Sigue cuando estés listo.',
+kSelf:'Reflexión',whichVoice:'Voz',autoVoice:'Automática',
+qFill:s=>`Completa la frase de la parte que leíste: «${s}»`,
+qFirst:'¿Qué se dice primero en la parte que leíste?',
+qWhich:'¿Cuál de estas ideas aparece en la parte que acabas de leer?',
+aiTitle:'Preguntas con IA (configurar)',
+aiHelp:'Con una clave de Gemini, la IA lee cada parte y hace preguntas sobre ella. Puedes sacar una clave en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. Sin clave, la página hace sus propias preguntas sobre la parte que leíste (completar frases y ubicar ideas). Con la IA, además hay preguntas de inferencia.',
+aiKey:'Clave de la API de Gemini',aiModel:'Modelo',aiSave:'Guardar',aiClear:'Borrar clave',
+aiWarn:'La clave se guarda solo en este navegador. No la guardes en computadoras compartidas.',
+aiOn:'✓ IA activada: las preguntas se hacen sobre cada parte del texto.',
+aiOff:'Sin clave de IA: las preguntas se arman con la parte que leíste. Abre "Preguntas con IA" para tener también preguntas de inferencia.',
+aiSaved:'Clave guardada.',aiCleared:'Clave borrada.',
+aiError:'La IA no respondió, así que la página hizo las preguntas con la parte que leíste.',aiBadKey:'La clave de la IA no es válida o el modelo no existe. Revísala en "Preguntas con IA".',
+footer:'Lee con Sentido \u00a0·\u00a0 Tu voz merece ser escuchada.'
+},
+en:{
+pageTitle:'Read with Meaning · Your voice, your pace',
+metaDesc:'Practice reading aloud with pauses, audio examples and comprehension exercises.',
+skip:'Skip to content',brand:'Read with Meaning',tag:'ONE STEP AT A TIME',navLabel:'Main navigation',
+nPractice:'Practice',nHistory:'My practice',nGuide:'Reading guide',
+langLabel:'Language',toDark:'Switch to dark mode',toLight:'Switch to light mode',
+eyebrow:'Your space to find your voice',
+h1:'Read calmly.<br><em>Speak with meaning.</em>',
+intro:'Practice your pauses, listen to your voice and give life to every word.',
+note:'✦ &nbsp; It is not about reading faster.<br>It is about making every idea clear.',
+choose:'Choose your reading',tipTitle:'A small tip',
+tipText:'Before you start, breathe and look at the punctuation. Pauses depend on the meaning of the text, not on counting seconds.',
+progress:(a,b)=>`You have practiced ${a} of ${b} readings`,
+notPracticed:'Not practiced yet',
+practiced:n=>n===1?'✓ Practiced once':`✓ Practiced ${n} times`,
+customLabel:'Paste a text to practice',customPh:'Write your reading or your presentation text here…',useText:'Use this text',
+words:n=>`${n} words`,readAloud:'Read aloud',customMeta:'Get ready for your next presentation',
+hlSigns:'Highlight punctuation',followVoice:'Follow the voice',voice:'Example voice',
+spSlow:'Slow',spNormal:'Normal',spVerySlow:'Very slow',
+fontGroup:'Text size',fontDown:'Smaller text',fontUp:'Larger text',fontNormal:'Normal',
+barLabel:'Example voice progress',
+legComma:'Pause inside an idea',legPeriod:'End of an idea',legSpeak:'Word being spoken',
+listen:'▷ \u00a0 Listen to the example',stopVoice:'□ \u00a0 Stop audio',
+expoLabel:'Presentation mode',noLimit:'No limit',
+expoHint:'If you pick a time, you get a 3, 2, 1 countdown and the clock runs down to zero.',
+yourTurn:'Now it is your turn',yourTurnSub:'Read aloud and listen to yourself afterwards.',
+rec:'● \u00a0 Record my reading',recAgain:'● \u00a0 Record again',stopRec:'■ \u00a0 Stop recording',cancel:'✕ \u00a0 Cancel',
+myRec:'Your recording',
+idle:"Your microphone only turns on when you press Record. The audio stays in this browser.",
+getReady:'Get ready. Recording starts when the countdown ends.',
+recording:'Recording… Read calmly. Recording stops after 5 minutes.',
+recordingLimit:n=>`Recording… You have ${n} min to read. The clock runs down to zero.`,
+timeUp:'Time is up. Listen to your reading and see how it went.',
+recDone:'Listen to your reading: do the pauses help the ideas come through? You can save it or try again.',
+canceled:'Recording canceled.',
+noRec:'Recording is not available in this browser. You can still practice reading aloud.',
+addText:'Add a text before recording.',
+noMic:'Could not access the microphone. Check the browser permission and try again.',
+writeFirst:'First write a text and press Use this text.',
+noVoice:'Your browser has no example voice.',
+voiceFail:'The example voice could not play. Try again in your browser.',
+stopFirst:'Stop the recording before changing the reading or the language.',
+noDb:'Could not save. Download your audio to keep it.',
+saved:'✓ Practice saved in this browser.',
+noSpace:'There is no space to save. Download your recording.',
+dbError:'History is not available. You can download your recordings.',
+paceLine:(w,lo,hi)=>`Your pace: ${w} words per minute. A comfortable pace is between ${lo} and ${hi}.`,
+paceOk:'You are inside that range.',
+paceFast:'You are a little fast: listeners have less time to understand each idea.',
+paceSlow:'You are a little slow. For a smoother flow, breathe only at commas and periods.',
+paceNote:'The pace uses all the words in the text and the length of your recording.',
+selfCheck:'Check your reading',ckPause:'I paused where it made sense',ckClear:'My voice was clear',ckPace:'My pace felt comfortable',
+noteLabel:'Note or label (optional)',notePh:"e.g. for Monday's presentation",
+save:'Save practice',savedBtn:'✓ Saved',download:'Download audio',
+quizEyebrow:'Understanding is reading too',kLit:'Literal',kInf:'Inference',
+ok:'✓ Correct.',retry:'Not yet. Read the text again and try once more.',
+score:(a,b)=>`You got ${a} of ${b} right on the first try.`,
+s1t:'Listen and look',s1p:'Look at the punctuation and listen to the example reading.',
+s2t:'Use your own voice',s2p:'Breathe, read and record yourself at your pace. You can try again.',
+s3t:'Listen and reflect',s3p:'Were the ideas clear? Did you pause where it made sense?',
+hEyebrow:'Your path, at your pace',hTitle:'My practice',
+hIntro:'Your recordings are saved in this browser and device.',
+exportCsv:'Export summary (CSV)',
+emptyHist:'No recordings yet.<br>Your first practice can start today.',
+noHistory:'History is not available yet.',
+secondsUnit:n=>`${n} seconds`,wpmUnit:'words/min',
+del:'Delete',confirmDel:'Delete this practice?',yesDel:'Yes, delete',no:'Cancel',noteShort:'Note',
+fileName:'my-reading',csvName:'my-practice.csv',
+csvHead:['Date','Language','Reading','Seconds','Words','Words per minute','Pauses made sense','Clear voice','Comfortable pace','Note'],
+yes:'Yes',
+gEyebrow:'Small pauses, big differences',gTitle:'A guide to reading with meaning',
+guideBody:`<h2>Punctuation guides you</h2><ul>
+<li><strong>The comma (,)</strong> separates items and parts of a sentence. It can suggest a short pause; listen to how the words relate to each other.</li>
+<li><strong>The period (.)</strong> ends an idea. Pause long enough for the idea to sink in before you continue.</li>
+<li><strong>Question and exclamation marks (? !)</strong> show intent and intonation. You do not need to shout: express the meaning.</li></ul>
+<h2>Try the difference</h2><p>“Let's eat, Grandma.”<br>“Let's eat Grandma.”</p>
+<p>The comma changes the meaning. Read both sentences and think about what each one says.</p>
+<h2>Before, during and after</h2><p>Look over the text before you read. Breathe where it makes sense and do not rush to finish. When you listen to yourself, pick one thing you want to improve and practice again.</p>
+<h2>Your pace</h2><p>Pace is measured in words per minute. For reading aloud in English, between 120 and 150 is a comfortable range for most people. If you go faster, listeners have less time to understand each idea.</p>
+<h2>Presentation mode</h2><p>Pick a time before you record. You will see a 3, 2, 1 countdown and then the clock runs down to zero. This helps your presentation fit the time you are given.</p>
+<p>The example voice is synthetic and depends on the voices in your browser. Highlighting the spoken word only works if your browser supports it. This version lets you practice and check yourself; it does not grade your pronunciation or pauses automatically.</p>`,
+uploadLabel:'Upload a file you care about',uploadHint:'.txt, .pdf or .docx',
+fileReading:'Reading the file…',fileOk:n=>`File loaded: ${n}.`,fileEmpty:'The file has no readable text. If it is a scanned PDF (a picture), type the text instead.',
+fileFail:'The file could not be opened. Try another one or paste the text.',fileType:'That file type cannot be used. Choose .txt, .pdf or .docx.',
+fileCut:n=>`The text was very long: only the first ${n} characters will be used.`,libFail:'The file reader could not load. Check your internet connection.',
+guidedOn:'Read in parts',qPer:'Questions per part',
+guidedHint:'Read the part, answer, then go on.',
+partOf:(a,b)=>`Part ${a} of ${b}`,
+partDone:'✓ \u00a0 I read this part',partAgain:'↺ \u00a0 Read this part again',
+partNext:'Go to the next part →',partFinish:'Finish reading',
+partLoading:'Preparing questions about what you read…',
+partAllOk:'Well done! You understood this part.',partSome:'You are done. Some answers were hard: if you want, read the part again before moving on.',
+partEnd:'You finished the whole reading. You read part by part and checked what you understood.',
+partEndQuiz:'You finished the parts. Now answer the questions about the whole reading.',
+selfQs:['Could you tell in your own words what this part was about?','Was there a word or phrase you did not understand?','What do you think will happen or be said next?'],
+selfAns:[['Yes',1],['Sort of',0],['No',0]],selfAns2:[['No, I got it all',1],['Yes, one',0],['Yes, several',0]],selfAns3:[['I have an idea',1],['I am not sure',0]],
+selfBad:'Read the part again calmly before moving on.',selfOk:'Good. Go on when you are ready.',
+kSelf:'Reflection',whichVoice:'Voice',autoVoice:'Automatic',
+qFill:s=>`Complete the sentence from the part you read: “${s}”`,
+qFirst:'What is said first in the part you read?',
+qWhich:'Which of these ideas is in the part you just read?',
+aiTitle:'AI questions (settings)',
+aiHelp:'With a Gemini key, the AI reads each part and asks questions about it. You can get a key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. Without a key, the page makes its own questions about the part you read (complete sentences and find ideas). With AI, you also get inference questions.',
+aiKey:'Gemini API key',aiModel:'Model',aiSave:'Save',aiClear:'Delete key',
+aiWarn:'The key is saved only in this browser. Do not save it on shared computers.',
+aiOn:'✓ AI on: questions are made about each part of the text.',
+aiOff:'No AI key: questions are built from the part you read. Open "AI questions" to also get inference questions.',
+aiSaved:'Key saved.',aiCleared:'Key deleted.',
+aiError:'The AI did not answer, so the page made the questions from the part you read.',aiBadKey:'The AI key is not valid or the model does not exist. Check it in "AI questions".',
+footer:'Read with Meaning \u00a0·\u00a0 Your voice deserves to be heard.'
+}};
+/*T-END*/
+
+/* ============ LECTURAS ============ */
+/* En cada pregunta, la PRIMERA opción es la correcta. La página mezcla el orden al mostrarlas. */
+const LESSONS={
+es:[
+{id:'l1',title:'El valor de una pausa',level:'Nivel 1 · Pausas',
+ text:'Cada mañana, Lucía abría la ventana y escuchaba el jardín. Había pájaros, hojas que se movían y pasos a lo lejos. Un día, decidió quedarse en silencio. Entonces descubrió algo: cuando dejamos de correr, podemos prestar atención a lo que antes pasaba desapercibido.',
+ qs:[{k:'lit',q:'¿Qué hacía Lucía cada mañana?',o:['Abría la ventana y escuchaba el jardín.','Salía a correr por el parque.','Regaba las plantas.']},
+     {k:'lit',q:'¿Qué descubrió Lucía al quedarse en silencio?',o:['Que prestar atención permite descubrir detalles.','Que el jardín estaba vacío.','Que debía caminar más rápido.']},
+     {k:'inf',q:'¿Por qué Lucía no notaba antes esos sonidos?',o:['Porque siempre iba con prisa.','Porque el jardín era nuevo.','Porque no le gustaban los pájaros.']}]},
+{id:'l2',title:'Un pequeño gran paso',level:'Nivel 2 · Entonación',
+ text:'¿Alguna vez has sentido nervios antes de hablar? A Mateo le ocurrió frente a su grupo. Respiró, miró sus notas y comenzó. Al principio, su voz temblaba. Después, encontró su ritmo. ¡Había logrado compartir su idea! Comprendió que practicar no elimina todos los nervios, pero ayuda a seguir adelante.',
+ qs:[{k:'lit',q:'¿Cómo estaba la voz de Mateo al principio?',o:['Le temblaba.','Sonaba muy fuerte.','Era muy rápida.']},
+     {k:'lit',q:'¿Qué ayudó a Mateo a continuar?',o:['Respirar y encontrar su ritmo.','Evitar compartir su idea.','Leer cada vez más rápido.']},
+     {k:'inf',q:'¿Cómo se sintió Mateo al terminar?',o:['Satisfecho por haber compartido su idea.','Enojado con su grupo.','Decidido a no hablar más en público.']}]},
+{id:'l3',title:'El huerto compartido',level:'Nivel 3 · Expresión',
+ text:'En el barrio, un terreno vacío se convirtió en un huerto. Ana llevó semillas; Luis, herramientas. Los demás aportaron tiempo y cuidado. No todo salió bien al principio: algunas plantas necesitaron más agua y otras, más sombra. Sin embargo, aprendieron juntos. Al llegar la primera cosecha, entendieron que el mejor fruto había sido colaborar.',
+ qs:[{k:'lit',q:'¿Qué llevó Ana al huerto?',o:['Semillas.','Herramientas.','Agua.']},
+     {k:'lit',q:'¿Qué necesitaron algunas plantas al principio?',o:['Más agua o más sombra.','Más herramientas.','Menos tiempo.']},
+     {k:'inf',q:'¿Cuál es la idea principal del texto?',o:['La colaboración permitió aprender y avanzar.','Todas las plantas necesitan el mismo cuidado.','Solo las herramientas hicieron posible el huerto.']}]},
+{id:'l4',title:'Una charla en la biblioteca',level:'Nivel 4 · Diálogo',
+ text:'—¿Buscas algo? —preguntó Rosa.\n—Sí, un libro sobre las abejas —respondió Tomás—. Mi maestra dijo que son importantes.\n—¡Claro que lo son! Gracias a ellas crecen muchas frutas y verduras. Mira, este libro te puede servir.\n—¿De verdad? ¡Qué bueno! Lo leeré esta tarde.',
+ qs:[{k:'lit',q:'¿Qué libro buscaba Tomás?',o:['Uno sobre las abejas.','Uno sobre frutas.','Uno de cuentos.']},
+     {k:'lit',q:'¿Por qué son importantes las abejas, según Rosa?',o:['Gracias a ellas crecen muchas frutas y verduras.','Hacen ruido en el jardín.','Viven en las bibliotecas.']},
+     {k:'inf',q:'¿Cómo se siente Tomás al final?',o:['Contento por encontrar el libro.','Aburrido de la conversación.','Molesto con Rosa.']}]},
+{id:'l5',title:'Preguntas y exclamaciones',level:'Nivel 5 · Intención',
+ text:'¿Has visto un eclipse total de Sol? ¡Es impresionante! Cuando la Luna se coloca frente al Sol, el día parece noche durante unos minutos. Los animales también lo notan: algunas aves dejan de cantar y los grillos empiezan a sonar. Por eso, los científicos aprovechan estos momentos para estudiar su comportamiento.',
+ qs:[{k:'lit',q:'¿Qué se coloca frente al Sol?',o:['La Luna.','Una nube gigante.','Un planeta.']},
+     {k:'lit',q:'¿Qué hacen algunas aves durante el eclipse?',o:['Dejan de cantar.','Vuelan más alto.','Cantan más fuerte.']},
+     {k:'inf',q:'¿Por qué los científicos estudian a los animales durante un eclipse?',o:['Porque los animales cambian su comportamiento.','Porque los animales viven en la Luna.','Porque el eclipse dura una semana.']}]},
+{id:'l6',title:'Respirar al leer',level:'Nivel 6 · Respiración',
+ text:'El río nace en la montaña, donde la nieve se derrite despacio y forma pequeños arroyos. Los arroyos se juntan, bajan entre piedras y árboles, y poco a poco ganan fuerza. En el valle, el terreno es más plano, así que el agua corre con más calma. Allí, los campesinos desvían una parte para regar sus cultivos. Más adelante, el río pasa por un pueblo, donde los niños se asoman al puente para ver los peces. Por último, llega al mar, y así termina un viaje que empezó con una gota de nieve. Para leer este texto sin cansarte, toma aire en cada coma y no en medio de una idea.',
+ qs:[{k:'lit',q:'¿Dónde nace el río?',o:['En la montaña.','En el mar.','En un pueblo.']},
+     {k:'lit',q:'¿Para qué usan el agua los campesinos?',o:['Para regar sus cultivos.','Para llenar el puente.','Para atrapar peces.']},
+     {k:'inf',q:'¿Qué idea muestra el recorrido del río?',o:['Que algo pequeño puede convertirse en un gran recorrido.','Que los ríos siempre corren rápido.','Que el mar nace en la montaña.']}]},
+{id:'custom',custom:true,title:'Mi propio texto',level:'Práctica libre',text:'',qs:null}
+],
+en:[
+{id:'l1',title:'The Value of a Pause',level:'Level 1 · Pauses',
+ text:"Every morning, Lucy opened the window and listened to the garden. There were birds, moving leaves and footsteps in the distance. One day, she decided to stay quiet. Then she discovered something: when we stop rushing, we can notice what we used to miss.",
+ qs:[{k:'lit',q:'What did Lucy do every morning?',o:['She opened the window and listened to the garden.','She went running in the park.','She watered the plants.']},
+     {k:'lit',q:'What did Lucy discover when she stayed quiet?',o:['That paying attention lets us notice details.','That the garden was empty.','That she should walk faster.']},
+     {k:'inf',q:'Why had Lucy not noticed those sounds before?',o:['Because she was always in a hurry.','Because the garden was new.','Because she did not like birds.']}]},
+{id:'l2',title:'A Small Big Step',level:'Level 2 · Intonation',
+ text:"Have you ever felt nervous before speaking? It happened to Matt in front of his class. He took a breath, looked at his notes and began. At first, his voice shook. Then he found his rhythm. He had shared his idea! He learned that practice does not remove every nerve, but it helps you keep going.",
+ qs:[{k:'lit',q:"How was Matt's voice at first?",o:['It shook a little.','It was very loud.','It was very fast.']},
+     {k:'lit',q:'What helped Matt keep going?',o:['He took a breath and found his rhythm.','He avoided sharing his idea.','He read faster and faster.']},
+     {k:'inf',q:'How did Matt feel at the end?',o:['Satisfied that he shared his idea.','Angry with his class.','Sure he would never speak again.']}]},
+{id:'l3',title:'The Shared Garden',level:'Level 3 · Expression',
+ text:"In the neighborhood, an empty lot became a garden. Ana brought seeds; Luis brought tools. The others gave their time and care. Not everything went well at first: some plants needed more water and others needed more shade. Even so, they learned together. When the first harvest came, they understood that the best fruit had been working together.",
+ qs:[{k:'lit',q:'What did Ana bring to the garden?',o:['Seeds.','Tools.','Water.']},
+     {k:'lit',q:'What did some plants need at first?',o:['More water or more shade.','More tools.','Less time.']},
+     {k:'inf',q:'What is the main idea of the text?',o:['Working together helped them learn and move forward.','All plants need the same care.','Only the tools made the garden possible.']}]},
+{id:'l4',title:'A Talk in the Library',level:'Level 4 · Dialogue',
+ text:"“Are you looking for something?” asked Rosa.\n“Yes, a book about bees,” said Tom. “My teacher says they are important.”\n“Of course they are! Thanks to them, many fruits and vegetables grow. Look, this book might help.”\n“Really? That's great! I will read it this afternoon.”",
+ qs:[{k:'lit',q:'What book was Tom looking for?',o:['One about bees.','One about fruit.','One of stories.']},
+     {k:'lit',q:'Why are bees important, according to Rosa?',o:['Many fruits and vegetables grow because of them.','They make noise in the garden.','They live in libraries.']},
+     {k:'inf',q:'How does Tom feel at the end?',o:['Happy to find the book.','Bored with the talk.','Upset with Rosa.']}]},
+{id:'l5',title:'Questions and Surprises',level:'Level 5 · Intent',
+ text:"Have you ever seen a total solar eclipse? It is amazing! When the Moon moves in front of the Sun, day looks like night for a few minutes. Animals notice it too: some birds stop singing and crickets start to chirp. For this reason, scientists use these moments to study animal behavior.",
+ qs:[{k:'lit',q:'What moves in front of the Sun?',o:['The Moon.','A giant cloud.','A planet.']},
+     {k:'lit',q:'What do some birds do during the eclipse?',o:['They stop singing.','They fly higher.','They sing louder.']},
+     {k:'inf',q:'Why do scientists study animals during an eclipse?',o:['Because animals change their behavior.','Because animals live on the Moon.','Because the eclipse lasts a week.']}]},
+{id:'l6',title:'Breathing While You Read',level:'Level 6 · Breathing',
+ text:"The river starts in the mountains, where snow melts slowly and forms small streams. Those streams join together, run down between rocks and trees, and little by little gain strength. In the valley, the land is flatter, so the water moves more calmly. There, farmers guide some of it to their fields to water their crops. Farther on, the river passes a town, where children lean over the bridge to watch the fish. Finally, it reaches the sea, and the trip that began with a drop of snow comes to an end. To read this text without getting tired, take a breath at each comma and not in the middle of an idea.",
+ qs:[{k:'lit',q:'Where does the river start?',o:['In the mountains.','In the sea.','In a town.']},
+     {k:'lit',q:'What do farmers use the water for?',o:['To water their crops.','To fill the bridge.','To catch fish.']},
+     {k:'inf',q:"What idea does the river's trip show?",o:['That something small can become a long journey.','That rivers always run fast.','That the sea starts in the mountains.']}]},
+{id:'custom',custom:true,title:'My own text',level:'Free practice',text:'',qs:null}
+]};
+
+/* ============ ESTADO ============ */
+let lang='es',current=0,customText='';
+let words=[],activeWord=null,speakId=0;
+let recorder,stream,chunks=[],blob=null,url,clock,startAt,db;
+let counting=false,cdTimer,cancelCd,busy=false,limit=0,hitLimit=false;
+let recTitle='',recLang='es',recKey='',recWords=0,recLimit=0,recordSeconds=0,lastWpm=0;
+let voices=[],historyUrls=[],toastTimer;
+let guided=false,parts=[],partIdx=0,partToken=0;const qCache=new Map();
+
+const tr=(k,...a)=>{const v=T[lang][k];return typeof v==='function'?v(...a):v};
+const lesson=()=>LESSONS[lang][current];
+const fullText=()=>lesson().custom?customText:lesson().text;
+/* En "Leer por partes", la voz, la grabación y el resaltado trabajan solo con la parte actual */
+const currentText=()=>guided&&parts.length?parts[partIdx]:fullText();
+const countWords=t=>t.trim()?t.trim().split(/\s+/).length:0;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const fmtShort=s=>s<60?`${s} s`:`${Math.floor(s/60)} min ${s%60} s`;
+const busyRecording=()=>counting||(recorder&&recorder.state==='recording');
+const extOf=b=>/mp4/.test(b.type)?'m4a':/ogg/.test(b.type)?'ogg':'webm';
+
+function toast(m){const e=$('toast');e.textContent=m;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{e.textContent=''},4000)}
+function say(k,...a){$('status').textContent=tr(k,...a)}
+
+/* ============ IDIOMA Y TEMA ============ */
+function applyLang(l){
+  lang=l;store.set('lcs-lang',l);
+  document.documentElement.lang=l;
+  document.title=tr('pageTitle');
+  document.querySelector('meta[name=description]').content=tr('metaDesc');
+  document.querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=tr(e.dataset.i18n)});
+  document.querySelectorAll('[data-i18n-html]').forEach(e=>{e.innerHTML=tr(e.dataset.i18nHtml)});
+  document.querySelectorAll('[data-i18n-ph]').forEach(e=>{e.placeholder=tr(e.dataset.i18nPh)});
+  document.querySelectorAll('[data-i18n-label]').forEach(e=>e.setAttribute('aria-label',tr(e.dataset.i18nLabel)));
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+  READING.lang=l;
+  customText=store.get('lcs-custom-'+l,'').trim();
+  $('customtext').value=customText;
+  current=0;
+  paintTheme();paintRecordBtn();say('idle');renderPace();fillVoices();
+  render();
+  if(!$('history').classList.contains('hidden'))renderHistory();
+}
+function paintTheme(){
+  const dark=document.documentElement.dataset.theme==='dark';
+  const b=$('theme');b.textContent=dark?'☀':'☾';b.setAttribute('aria-label',tr(dark?'toLight':'toDark'));
+}
+$('theme').onclick=()=>{
+  const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  document.documentElement.dataset.theme=next;store.set('lcs-theme',next);paintTheme();
+};
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
+  if(b.dataset.lang===lang)return;
+  if(busyRecording()){toast(tr('stopFirst'));return}
+  stopVoice();applyLang(b.dataset.lang);
+});
+
+/* ============ LECTURA EN PANTALLA ============ */
+/* Cada palabra va en su propio <span> para poder resaltar la que suena.
+   Los signos se resaltan dentro de la palabra. Todo se arma en un fragmento y se inserta una sola vez. */
+function buildReading(text){
+  const highlight=$('highlight').checked;
+  const fragment=document.createDocumentFragment();
+  words=[];activeWord=null;
+  const re=/\S+|\s+/g;let m;
+  while((m=re.exec(text))){
+    const tok=m[0];
+    if(/^\s/.test(tok)){fragment.append(document.createTextNode(tok));continue}
+    const w=document.createElement('span');w.className='w';
+    let buf='';
+    for(const c of tok){
+      if(highlight&&PUNCT.test(c)){
+        if(buf){w.append(buf);buf=''}
+        const s=document.createElement('span');
+        s.className='punct'+(END.test(c)?' period':'');
+        s.textContent=c;w.append(s);
+      }else buf+=c;
+    }
+    if(buf)w.append(buf);
+    fragment.append(w);
+    words.push({el:w,start:m.index});
+  }
+  READING.replaceChildren(fragment);
+}
+function metaText(text){
+  const n=countWords(text),[lo,hi]=LANGS[lang].pace;
+  const secs=Math.round(n/((lo+hi)/2)*60);
+  return `${tr('words',n)} · ${tr('readAloud')} · ≈ ${fmtShort(secs)}`;
+}
+function render(){
+  const l=lesson(),text=fullText();
+  $('title').textContent=l.title;
+  $('level').textContent=l.level;
+  $('meta').textContent=text?metaText(text):tr('customMeta');
+  $('custom').classList.toggle('hidden',!l.custom);
+  parts=guided&&text?splitParts(text):[];partIdx=0;
+  buildReading(currentText());
+  setBar(0);
+  renderQuiz(l);
+  if(guided&&parts.length)$('quiz').classList.add('hidden');
+  renderGuided();
+  renderLessons();renderProgress();
+}
+$('highlight').onchange=()=>buildReading(currentText());
+
+/* ============ LISTA DE LECTURAS Y PROGRESO ============ */
+function getProgress(){try{return JSON.parse(store.get('lcs-progress','{}'))||{}}catch(e){return{}}}
+function bump(key){const p=getProgress();p[key]=(p[key]||0)+1;store.set('lcs-progress',JSON.stringify(p))}
+function renderLessons(){
+  const frag=document.createDocumentFragment(),p=getProgress();
+  LESSONS[lang].forEach((l,i)=>{
+    const b=document.createElement('button');
+    b.className='lesson'+(i===current?' active':'');
+    if(i===current)b.setAttribute('aria-current','true');
+    const s=document.createElement('strong');s.textContent=l.title;
+    const lv=document.createElement('small');lv.textContent=l.level;
+    const st=document.createElement('small');
+    const n=p[lang+'-'+l.id]||0;
+    if(n>0){st.className='done';st.textContent=tr('practiced',n)}
+    else if(!l.custom)st.textContent=tr('notPracticed');
+    b.append(s,lv,st);
+    b.onclick=()=>selectLesson(i);
+    frag.append(b);
+  });
+  $('lessons').replaceChildren(frag);
+}
+function renderProgress(){
+  const p=getProgress(),ls=LESSONS[lang].filter(l=>!l.custom);
+  const done=ls.filter(l=>p[lang+'-'+l.id]>0).length;
+  $('progText').textContent=tr('progress',done,ls.length);
+  $('progFill').style.width=(done/ls.length*100)+'%';
+}
+function selectLesson(i){
+  if(busyRecording()){toast(tr('stopFirst'));return}
+  stopVoice();current=i;render();
+  const b=$('lessons').children[i];if(b)b.focus();
+}
+
+/* ============ TEXTO PROPIO (se guarda aunque recargues) ============ */
+$('useText').onclick=()=>{
+  customText=$('customtext').value.trim();
+  store.set('lcs-custom-'+lang,customText);
+  render();
+};
+$('customtext').oninput=()=>store.set('lcs-custom-'+lang,$('customtext').value);
+
+/* ============ TAMAÑO DE LETRA ============ */
+const SIZES=[20,null,29,34];let fontLevel=1;
+function applyFont(){
+  const px=SIZES[fontLevel];
+  READING.style.fontSize=px?px+'px':'';
+  store.set('lcs-font',String(fontLevel));
+}
+$('fontDown').onclick=()=>{fontLevel=Math.max(0,fontLevel-1);applyFont()};
+$('fontUp').onclick=()=>{fontLevel=Math.min(SIZES.length-1,fontLevel+1);applyFont()};
+$('fontReset').onclick=()=>{fontLevel=1;applyFont()};
+
+/* ============ PREGUNTAS DE COMPRENSIÓN ============ */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function renderQuiz(l){
+  $('quiz').classList.toggle('hidden',!l.qs);
+  const list=$('qlist'),score=$('score');
+  list.replaceChildren();score.textContent='';
+  if(!l.qs)return;
+  buildQuestions(l.qs,list,(firstTry,total)=>{score.textContent=tr('score',firstTry,total)});
+}
+/* Arma preguntas de opción múltiple. La primera opción de cada pregunta es la correcta.
+   Cuando todas tienen respuesta correcta, llama a onDone(aciertosALaPrimera,total). */
+function buildQuestions(qs,list,onDone){
+  const total=qs.length;let right=0,firstTry=0;
+  const frag=document.createDocumentFragment();
+  qs.forEach(q=>{
+    const item=document.createElement('div');item.className='qitem';
+    const kind=document.createElement('span');kind.className='tag';kind.textContent=tr(q.k==='inf'?'kInf':q.k==='self'?'kSelf':'kLit');
+    const h=document.createElement('h3');h.textContent=q.q;
+    const box=document.createElement('div');box.className='answers';
+    const fb=document.createElement('p');fb.className='feedback';fb.setAttribute('role','status');
+    let tried=false,done=false;
+    shuffle(q.o.map((text,i)=>({text,ok:i===0}))).forEach(o=>{
+      const b=document.createElement('button');b.textContent=o.text;
+      b.onclick=()=>{
+        if(done||b.classList.contains('wrong'))return;
+        if(o.ok){
+          done=true;right++;if(!tried)firstTry++;
+          b.classList.add('right');
+          box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-disabled','true'));
+          fb.textContent=tr('ok');
+          if(right===total)onDone(firstTry,total);
+        }else{
+          tried=true;b.classList.add('wrong');b.setAttribute('aria-disabled','true');
+          fb.textContent=tr('retry');
+        }
+      };
+      box.append(b);
+    });
+    item.append(kind,h,box,fb);frag.append(item);
+  });
+  list.append(frag);
+}
+
+/* ============ LEER POR PARTES ============ */
+/* Divide el texto en partes de unas 55 palabras. Siempre corta al final de una oración,
+   para que ninguna parte termine a media idea. */
+function splitParts(text){
+  const TARGET=55,MAXW=100,MIN_LAST=15;
+  const paras=text.replace(/\r/g,'').split(/\n+/).map(p=>p.trim()).filter(Boolean);
+  const out=[];let cur='',n=0;
+  const push=()=>{if(cur.trim()){out.push(cur.trim())}cur='';n=0};
+  paras.forEach(p=>{
+    const sents=p.match(/[^.!?…]+[.!?…]+[»”"’')\]—]*\s*|[^.!?…]+$/g)||[p];
+    sents.forEach((s,i)=>{
+      s=s.trim();if(!s)return;
+      if(cur)cur+=(i===0?'\n':' ');
+      cur+=s;n+=countWords(s);
+      if(n>=MAXW||(n>=TARGET&&i===sents.length-1)||(n>=TARGET*1.2))push();
+    });
+  });
+  if(cur.trim()){
+    /* Si lo que sobra es muy corto, se une a la parte anterior */
+    if(out.length&&n<MIN_LAST)out[out.length-1]+='\n'+cur.trim();else push();
+  }
+  return out;
+}
+
+function renderGuided(){
+  const on=guided&&parts.length>0;
+  $('guided').classList.toggle('hidden',!on);
+  $('partBox').classList.toggle('hidden',!on);
+  partToken++;
+  if(!on)return;
+  $('partLabel').textContent=tr('partOf',partIdx+1,parts.length);
+  $('partFill').style.width=(partIdx/parts.length*100)+'%';
+  $('partQs').replaceChildren();$('partMsg').textContent='';
+  $('partDone').classList.remove('hidden');$('partDone').disabled=false;
+  $('partAgain').classList.add('hidden');$('partNext').classList.add('hidden');
+  paintAiState();
+}
+
+$('partDone').onclick=async()=>{
+  const tok=partToken;
+  stopVoice();
+  $('partDone').disabled=true;$('partMsg').textContent=tr('partLoading');
+  const n=Number($('qPer').value)||2;
+  const r=await getQuestions(parts[partIdx],partIdx?parts[partIdx-1]:'',n);
+  if(tok!==partToken)return;           /* la persona cambió de lectura mientras se esperaba */
+  $('partDone').classList.add('hidden');$('partMsg').textContent='';
+  if(r.self)buildSelfQuestions(r.qs,$('partQs'),showNext);
+  else buildQuestions(r.qs,$('partQs'),(first,total)=>showNext(first===total));
+  const b=$('partQs').querySelector('button');if(b)b.focus();
+};
+function showNext(allOk,msgKey){
+  $('partMsg').textContent=tr(msgKey||(allOk?'partAllOk':'partSome'));
+  $('partAgain').classList.toggle('hidden',allOk);
+  const last=partIdx===parts.length-1;
+  $('partNext').textContent=tr(last?'partFinish':'partNext');
+  $('partNext').classList.remove('hidden');
+}
+$('partAgain').onclick=()=>{
+  READING.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+};
+$('partNext').onclick=()=>{
+  if(busyRecording()){toast(tr('stopFirst'));return}
+  stopVoice();
+  if(partIdx<parts.length-1){
+    partIdx++;buildReading(currentText());setBar(0);renderGuided();
+    $('guided').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  }else finishGuided();
+};
+function finishGuided(){
+  partToken++;
+  const l=lesson();
+  $('partFill').style.width='100%';
+  ['partDone','partNext','partAgain'].forEach(id=>$(id).classList.add('hidden'));
+  $('partQs').replaceChildren();
+  $('partMsg').textContent=tr(l.qs?'partEndQuiz':'partEnd');
+  if(l.qs){$('quiz').classList.remove('hidden');$('quiz').scrollIntoView({block:'start'})}
+}
+
+/* Preguntas de reflexión: se usan cuando no hay IA. Cualquier respuesta cuenta,
+   pero si la persona dice que no entendió, se le invita a releer. */
+function selfQuestions(n){
+  const Q=tr('selfQs'),A=[tr('selfAns'),tr('selfAns2'),tr('selfAns3')];
+  return Q.slice(0,n).map((q,i)=>({k:'self',q,o:A[i]}));
+}
+function buildSelfQuestions(qs,list,onDone){
+  let answered=0,allGood=true;
+  const frag=document.createDocumentFragment();
+  qs.forEach(q=>{
+    const item=document.createElement('div');item.className='qitem';
+    const kind=document.createElement('span');kind.className='tag';kind.textContent=tr('kSelf');
+    const h=document.createElement('h3');h.textContent=q.q;
+    const box=document.createElement('div');box.className='answers';
+    const fb=document.createElement('p');fb.className='feedback';fb.setAttribute('role','status');
+    let done=false;
+    q.o.forEach(([text,good])=>{
+      const b=document.createElement('button');b.textContent=text;
+      b.onclick=()=>{
+        if(done)return;done=true;answered++;
+        if(!good)allGood=false;
+        b.classList.add('right');
+        box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-disabled','true'));
+        fb.textContent=tr(good?'selfOk':'selfBad');
+        if(answered===qs.length)onDone(allGood,allGood?'selfOk':'selfBad');
+      };
+      box.append(b);
+    });
+    item.append(kind,h,box,fb);frag.append(item);
+  });
+  list.append(frag);
+}
+
+/* ============ PREGUNTAS ARMADAS CON EL TEXTO (sin IA) ============ */
+/* Hace preguntas sobre la parte que se acaba de leer, usando las mismas palabras del texto:
+   1) completar una frase, 2) reconocer qué idea sí estaba en esa parte, 3) qué se dijo primero. */
+const STOP={
+  es:new Set('para como pero porque cuando donde desde hasta entre sobre sino también tiene tienen había habían estaba estaban ellos ellas nosotros usted ustedes este esta estos estas ese esa esos esas aquel aquella cada todo toda todos todas otro otra otros otras mismo misma algún alguna algunos algunas entonces después antes además aunque mientras siempre nunca mucho mucha muchos muchas poco poca pocos pocas cual cuales quien quienes según luego ahora aquí allí puede pueden hacer hizo había sido será están estar ser muy más menos solo sólo'.split(' ')),
+  en:new Set('about after again against because before being below between both could does doing during each from further have having here into itself more most other ought over same should some such than that their theirs them then there these they this those through under until very were what when where which while with would your yours also just only always never many much'.split(' '))
+};
+const clip=(s,w=12)=>{const a=s.split(/\s+/);return a.length>w?a.slice(0,w).join(' ')+'…':s};
+const sentencesOf=t=>(t.replace(/\n/g,' ').match(/[^.!?…]+[.!?…]+[»”"’')\]]*|[^.!?…]+$/g)||[]).map(x=>x.replace(/^[\s—–\-«“"]+/,'').trim()).filter(x=>countWords(x)>=4);
+const cleanWord=w=>w.replace(/^[^\p{L}]+|[^\p{L}]+$/gu,'');
+
+function localQuestions(part,n){
+  const stop=STOP[lang]||STOP.es;
+  const all=fullText();
+  const mine=sentencesOf(part);
+  const others=sentencesOf(all).filter(s=>!part.includes(s));
+  const allWords=[...new Set(all.split(/\s+/).map(cleanWord).filter(w=>w.length>=4&&!stop.has(w.toLowerCase())))];
+  const used=new Set(),qs=[];
+
+  const fill=()=>{
+    const cands=shuffle(mine.filter(s=>!used.has(s)));
+    for(const s of cands){
+      const ws=s.split(/\s+/);
+      /* Se esconde la palabra más larga que no sea una palabra común (y que no sea la primera) */
+      const opts=ws.map((w,i)=>({w:cleanWord(w),i})).filter(o=>o.i>0&&o.w.length>=5&&!stop.has(o.w.toLowerCase()));
+      if(!opts.length)continue;
+      opts.sort((a,b)=>b.w.length-a.w.length);
+      const pick=opts[Math.floor(Math.random()*Math.min(2,opts.length))];
+      const low=pick.w.toLowerCase();
+      const pool=allWords.filter(w=>w.toLowerCase()!==low&&!s.toLowerCase().includes(w.toLowerCase())&&Math.abs(w.length-pick.w.length)<=3);
+      const wrong=shuffle([...new Map(pool.map(w=>[w.toLowerCase(),w])).values()]).slice(0,2);
+      if(wrong.length<2)continue;
+      const shown=ws.map((w,i)=>i===pick.i?w.replace(pick.w,'_____'):w).join(' ');
+      used.add(s);
+      return{k:'lit',q:tr('qFill',clip(shown,22)),o:[pick.w,...wrong]};
+    }
+    return null;
+  };
+  const which=()=>{
+    if(others.length<2)return null;
+    const s=shuffle(mine.filter(x=>!used.has(x)))[0];if(!s)return null;
+    used.add(s);
+    return{k:'lit',q:tr('qWhich'),o:[clip(s),...shuffle(others.slice()).slice(0,2).map(x=>clip(x))]};
+  };
+  const first=()=>{
+    if(mine.length<2)return null;
+    const idx=shuffle(mine.map((_,i)=>i)).slice(0,Math.min(3,mine.length)).sort((a,b)=>a-b);
+    return{k:'lit',q:tr('qFirst'),o:idx.map(i=>clip(mine[i],9))};
+  };
+  const makers=[fill,which,first,fill,which];
+  const ok=q=>q&&new Set(q.o.map(x=>x.toLowerCase())).size===q.o.length;
+  for(const m of makers){if(qs.length>=n)break;const q=m();if(ok(q))qs.push(q)}
+  for(let t=0;t<6&&qs.length<n;t++){const q=fill();if(ok(q))qs.push(q)}
+  return qs;
+}
+
+/* ============ PREGUNTAS CON IA (Gemini) ============ */
+const DEFAULT_MODEL='gemini-3.8-flash';
+const AI_SCHEMA={type:'ARRAY',items:{type:'OBJECT',properties:{
+  tipo:{type:'STRING',enum:['literal','inferencia']},
+  pregunta:{type:'STRING'},correcta:{type:'STRING'},
+  incorrectas:{type:'ARRAY',items:{type:'STRING'}}},
+  required:['tipo','pregunta','correcta','incorrectas']}};
+
+function aiPrompt(text,prev,n){
+  if(lang==='es')return `Eres un maestro que revisa si un lector entendió lo que leyó. Lee el FRAGMENTO y escribe exactamente ${n} pregunta(s) de opción múltiple sobre él, en español y con palabras sencillas.
+Reglas:
+- Pregunta solo sobre lo que el FRAGMENTO dice o da a entender. No uses información de fuera del texto.
+- ${n>1?'Al menos una pregunta debe ser de inferencia (algo que el texto da a entender sin decirlo directo) y al menos una literal (algo que el texto dice).':'Haz una pregunta de inferencia si el fragmento lo permite; si no, haz una literal.'}
+- Cada pregunta tiene una respuesta correcta y exactamente dos incorrectas. Las incorrectas deben sonar posibles, pero el texto las contradice o no las apoya.
+- Las tres opciones deben tener un largo parecido. No uses "todas las anteriores" ni "ninguna de las anteriores".
+- En "tipo" escribe "literal" o "inferencia".
+CONTEXTO (parte anterior, solo para entender; no preguntes sobre ella):
+"""${prev||'(no hay)'}"""
+FRAGMENTO:
+"""${text}"""`;
+  return `You are a teacher checking whether a reader understood what they read. Read the PASSAGE and write exactly ${n} multiple-choice question(s) about it, in English, with simple words.
+Rules:
+- Ask only about what the PASSAGE says or implies. Do not use information from outside the text.
+- ${n>1?'At least one question must be an inference (something the text implies without saying it) and at least one literal (something the text says).':'Ask an inference question if the passage allows it; otherwise ask a literal one.'}
+- Each question has one correct answer and exactly two wrong ones. Wrong answers must sound possible, but the text contradicts them or does not support them.
+- The three options should be about the same length. Do not use "all of the above" or "none of the above".
+- In "tipo" write "literal" or "inferencia".
+CONTEXT (previous part, only to understand; do not ask about it):
+"""${prev||'(none)'}"""
+PASSAGE:
+"""${text}"""`;
+}
+
+async function aiQuestions(key,text,prev,n){
+  const model=(store.get('lcs-ai-model','')||DEFAULT_MODEL).trim();
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),30000);
+  let res;
+  try{
+    res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{
+      method:'POST',signal:ctrl.signal,
+      headers:{'Content-Type':'application/json','x-goog-api-key':key},
+      body:JSON.stringify({
+        contents:[{role:'user',parts:[{text:aiPrompt(text,prev,n)}]}],
+        generationConfig:{temperature:0.4,responseMimeType:'application/json',responseSchema:AI_SCHEMA}
+      })
+    });
+  }finally{clearTimeout(timer)}
+  if(!res.ok){const e=new Error('http '+res.status);e.badKey=[400,401,403,404].includes(res.status);throw e}
+  const data=await res.json();
+  const raw=(data.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').replace(/^\s*```(?:json)?|```\s*$/g,'').trim();
+  let arr=JSON.parse(raw);
+  if(!Array.isArray(arr))arr=arr.preguntas||arr.questions||[];
+  /* Se revisa cada pregunta: si le falta algo, se descarta */
+  return arr.map(x=>{
+    if(!x||typeof x!=='object')return null;
+    const c=String(x.correcta||'').trim(),q=String(x.pregunta||'').trim();
+    const inc=(Array.isArray(x.incorrectas)?x.incorrectas:[]).map(s=>String(s).trim()).filter(s=>s&&s!==c).slice(0,2);
+    if(!q||!c||inc.length<2)return null;
+    return{k:/infer/i.test(String(x.tipo))?'inf':'lit',q,o:[c,...inc]};
+  }).filter(Boolean).slice(0,n);
+}
+
+async function getQuestions(text,prev,n){
+  const key=store.get('lcs-ai-key','');
+  if(key){
+    const ck=lang+'|'+n+'|'+text;
+    if(qCache.has(ck))return{qs:qCache.get(ck)};
+    try{
+      const qs=await aiQuestions(key,text,prev,n);
+      if(qs.length){qCache.set(ck,qs);return{qs}}
+      toast(tr('aiError'));
+    }catch(e){toast(tr(e&&e.badKey?'aiBadKey':'aiError'))}
+  }
+  const local=localQuestions(text,n);
+  if(local.length)return{qs:local};
+  return{self:true,qs:selfQuestions(n)};
+}
+
+function paintAiState(){$('aiState').textContent=tr(store.get('lcs-ai-key','')?'aiOn':'aiOff')}
+$('aiSave').onclick=()=>{
+  const k=$('aiKey').value.trim();
+  store.set('lcs-ai-key',k);store.set('lcs-ai-model',$('aiModel').value.trim()||DEFAULT_MODEL);
+  $('aiModel').value=store.get('lcs-ai-model',DEFAULT_MODEL);
+  qCache.clear();paintAiState();toast(tr(k?'aiSaved':'aiCleared'));
+};
+$('aiClear').onclick=()=>{store.set('lcs-ai-key','');$('aiKey').value='';qCache.clear();paintAiState();toast(tr('aiCleared'))};
+
+$('guidedOn').onchange=()=>{
+  if(busyRecording()){$('guidedOn').checked=guided;toast(tr('stopFirst'));return}
+  stopVoice();guided=$('guidedOn').checked;store.set('lcs-guided',guided?'1':'0');render();
+};
+$('qPer').onchange=()=>store.set('lcs-qper',$('qPer').value);
+
+/* ============ SUBIR ARCHIVO (.txt, .pdf, .docx) ============ */
+/* Las herramientas para leer PDF y Word se descargan solo cuando se necesitan */
+const LIBS={
+  mammoth:'https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js',
+  pdf:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
+  pdfWorker:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'
+};
+const libCache={};
+function loadScript(src){
+  return libCache[src]||(libCache[src]=new Promise((ok,bad)=>{
+    const s=document.createElement('script');s.src=src;s.onload=ok;
+    s.onerror=()=>{delete libCache[src];s.remove();bad(Object.assign(new Error('lib'),{lib:true}))};
+    document.head.append(s);
+  }));
+}
+async function fileToText(f){
+  const name=f.name.toLowerCase();
+  if(name.endsWith('.txt')||f.type==='text/plain')return await f.text();
+  if(name.endsWith('.docx')){
+    await loadScript(LIBS.mammoth);
+    return (await window.mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value;
+  }
+  if(name.endsWith('.pdf')){
+    await loadScript(LIBS.pdf);
+    const lib=window.pdfjsLib;lib.GlobalWorkerOptions.workerSrc=LIBS.pdfWorker;
+    const doc=await lib.getDocument({data:await f.arrayBuffer()}).promise;
+    const pages=[];
+    for(let i=1;i<=doc.numPages;i++){
+      const c=await (await doc.getPage(i)).getTextContent();
+      let t='';
+      for(const it of c.items){t+=it.str;if(it.hasEOL)t+='\n';else if(it.str&&!/\s$/.test(it.str))t+=' '}
+      pages.push(t);
+    }
+    /* En un PDF cada renglón termina con salto de línea: se unen los renglones de una misma oración */
+    return pages.join('\n\n').replace(/-\n(?=\p{Ll})/gu,'').replace(/([^.!?:;»”"\n])[ \t]*\n(?!\n)/g,'$1 ');
+  }
+  throw Object.assign(new Error('type'),{badType:true});
+}
+function cleanText(t){
+  return t.replace(/\r\n?/g,'\n').replace(/[ \t\u00a0]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+$('fileIn').onchange=async()=>{
+  const input=$('fileIn'),f=input.files[0];if(!f)return;
+  if(busyRecording()){toast(tr('stopFirst'));input.value='';return}
+  toast(tr('fileReading'));
+  try{
+    let t=cleanText(await fileToText(f)),msg=tr('fileOk',f.name);
+    if(!t){toast(tr('fileEmpty'));return}
+    const MAX=20000;
+    if(t.length>MAX){t=t.slice(0,t.lastIndexOf(' ',MAX)>0?t.lastIndexOf(' ',MAX):MAX);msg=tr('fileCut',MAX)}
+    $('customtext').value=t;customText=t;store.set('lcs-custom-'+lang,t);
+    /* Un texto largo se lee mejor por partes: se activa solo */
+    if(!guided&&countWords(t)>150){guided=true;$('guidedOn').checked=true;store.set('lcs-guided','1')}
+    stopVoice();render();toast(msg);
+  }catch(e){toast(tr(e.badType?'fileType':e.lib?'libFail':'fileFail'))}
+  finally{input.value=''}
+};
+
+/* ============ VOZ DE EJEMPLO ============ */
+if('speechSynthesis' in window){
+  const loadVoices=()=>{voices=speechSynthesis.getVoices();fillVoices()};
+  loadVoices();
+  /* Algunos navegadores cargan las voces tarde: se vuelve a leer cuando estén listas */
+  speechSynthesis.addEventListener('voiceschanged',loadVoices);
+}
+/* Lista de voces del idioma actual. La que elijas se guarda para la próxima vez. */
+function langVoices(){const short=LANGS[lang].voice.slice(0,2);return voices.filter(v=>v.lang.toLowerCase().startsWith(short))}
+function fillVoices(){
+  const sel=$('voicePick');if(!sel)return;
+  const saved=store.get('lcs-voice-'+lang,'');
+  const auto=document.createElement('option');auto.value='';auto.textContent=tr('autoVoice');
+  const opts=[auto,...langVoices().map(v=>{const o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name+' ('+v.lang+')';return o})];
+  sel.replaceChildren(...opts);
+  sel.value=opts.some(o=>o.value===saved)?saved:'';
+}
+function pickVoice(){
+  const saved=store.get('lcs-voice-'+lang,'');
+  const chosen=saved&&voices.find(v=>v.voiceURI===saved);
+  if(chosen)return chosen;
+  const code=LANGS[lang].voice,short=code.slice(0,2);
+  return voices.find(v=>v.lang.replace('_','-')===code)||voices.find(v=>v.lang.toLowerCase().startsWith(short))||null;
+}
+function setBar(p){$('rfill').style.width=p+'%';$('rbar').setAttribute('aria-valuenow',String(Math.round(p)))}
+function guide(ci,len){
+  setBar(ci/len*100);
+  if(!$('follow').checked||!words.length)return;
+  let lo=0,hi=words.length-1;
+  while(lo<hi){const mid=(lo+hi+1)>>1;if(words[mid].start<=ci)lo=mid;else hi=mid-1}
+  const w=words[lo];
+  if(activeWord===w.el)return;
+  if(activeWord)activeWord.classList.remove('speaking');
+  w.el.classList.add('speaking');activeWord=w.el;
+  w.el.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+function clearGuide(){if(activeWord)activeWord.classList.remove('speaking');activeWord=null;setBar(0)}
+function stopVoice(){speakId++;if('speechSynthesis' in window)speechSynthesis.cancel();clearGuide()}
+$('stopVoice').onclick=stopVoice;
+$('voicePick').onchange=()=>{store.set('lcs-voice-'+lang,$('voicePick').value);stopVoice()};
+$('listen').onclick=()=>{
+  const text=currentText();
+  if(!text){say('writeFirst');return}
+  if(!('speechSynthesis' in window)){say('noVoice');return}
+  stopVoice();
+  const id=speakId;
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=LANGS[lang].voice;u.voice=pickVoice();u.rate=Number($('speed').value);
+  u.onboundary=e=>{if(id!==speakId)return;if(e.name&&e.name!=='word')return;guide(e.charIndex,text.length)};
+  u.onend=()=>{if(id!==speakId)return;if(activeWord)activeWord.classList.remove('speaking');activeWord=null;setBar(100)};
+  u.onerror=ev=>{if(id!==speakId)return;if(ev.error==='canceled'||ev.error==='interrupted')return;say('voiceFail');clearGuide()};
+  speechSynthesis.speak(u);
+};
+
+/* ============ GRABACIÓN ============ */
+function paintRecordBtn(){
+  const key=counting?'cancel':(recorder&&recorder.state==='recording')?'stopRec':blob?'recAgain':'rec';
+  $('record').textContent=tr(key);
+}
+function resetTimer(){$('timer').textContent='00:00';$('timer').classList.remove('warn')}
+function releaseMic(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+
+function countdown(){
+  return new Promise(resolve=>{
+    let n=3;counting=true;paintRecordBtn();say('getReady');
+    const tick=()=>{
+      if(n===0){counting=false;cancelCd=null;resolve(true);return}
+      $('timer').textContent=String(n);n--;
+      cdTimer=setTimeout(tick,1000);
+    };
+    cancelCd=()=>{clearTimeout(cdTimer);counting=false;cancelCd=null;resolve(false)};
+    tick();
+  });
+}
+
+$('record').onclick=async()=>{
+  if(counting){if(cancelCd)cancelCd();return}
+  if(recorder&&recorder.state==='recording'){recorder.stop();return}
+  if(busy)return;
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){say('noRec');return}
+  if(!currentText()){say('addText');return}
+  busy=true;stopVoice();
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
+  catch(e){busy=false;say('noMic');return}
+  busy=false;
+  limit=Number($('limit').value)||0;
+  if(limit){
+    const ok=await countdown();
+    if(!ok){releaseMic();resetTimer();paintRecordBtn();say('canceled');return}
+  }
+  beginRecording();
+};
+
+function beginRecording(){
+  recorder=new MediaRecorder(stream);chunks=[];hitLimit=false;
+  recTitle=lesson().title;recLang=lang;recKey=lang+'-'+lesson().id;
+  recWords=countWords(currentText());recLimit=limit;
+  startAt=Date.now();
+  $('review').classList.add('hidden');$('playback').classList.add('hidden');
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  recorder.onstop=finishRecording;
+  recorder.start();
+  paintRecordBtn();
+  if(limit){say('recordingLimit',limit/60);$('timer').textContent=fmt(limit)}else say('recording');
+  clock=setInterval(()=>{
+    const s=Math.floor((Date.now()-startAt)/1000),cap=limit||300;
+    $('timer').textContent=fmt(limit?Math.max(0,limit-s):s);
+    $('timer').classList.toggle('warn',!!limit&&limit-s<=10);
+    if(s>=cap&&recorder.state==='recording'){hitLimit=!!limit;recorder.stop()}
+  },250);
+}
+
+function finishRecording(){
+  clearInterval(clock);
+  recordSeconds=Math.max(1,Math.round((Date.now()-startAt)/1000));
+  releaseMic();
+  blob=new Blob(chunks,{type:recorder.mimeType});
+  if(url)URL.revokeObjectURL(url);
+  url=URL.createObjectURL(blob);
+  $('playback').src=url;$('playback').classList.remove('hidden');
+  $('review').classList.remove('hidden');
+  $('download').href=url;$('download').download=T[recLang].fileName+'.'+extOf(blob);
+  $('timer').textContent=fmt(recordSeconds);$('timer').classList.remove('warn');
+  lastWpm=recordSeconds>=3?Math.round(recWords/(recordSeconds/60)):0;
+  renderPace();
+  ['ckPause','ckClear','ckPace'].forEach(id=>{$(id).checked=false});
+  $('note').value='';$('save').disabled=false;$('save').textContent=tr('save');
+  if(recordSeconds>=3){bump(recKey);renderLessons();renderProgress()}
+  paintRecordBtn();
+  say(hitLimit?'timeUp':'recDone');
+}
+
+function renderPace(){
+  const el=$('pace');
+  if(!lastWpm){el.textContent='';return}
+  const [lo,hi]=LANGS[recLang].pace;
+  const key=lastWpm<lo?'paceSlow':lastWpm>hi?'paceFast':'paceOk';
+  el.textContent=tr('paceLine',lastWpm,lo,hi)+' '+tr(key);
+}
+
+/* ============ HISTORIAL (IndexedDB) ============ */
+try{
+  const req=indexedDB.open('lee-con-sentido',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('practices',{keyPath:'id'});
+  req.onsuccess=()=>{db=req.result};
+  req.onerror=()=>say('dbError');
+}catch(e){say('dbError')}
+
+$('save').onclick=()=>{
+  if(!db||!blob){say('noDb');return}
+  const rec={
+    id:Date.now(),lang:recLang,title:recTitle,seconds:recordSeconds,words:recWords,wpm:lastWpm,limit:recLimit,
+    checks:{pauses:$('ckPause').checked,clear:$('ckClear').checked,pace:$('ckPace').checked},
+    note:$('note').value.trim(),audio:blob,date:new Date().toISOString()
+  };
+  const tx=db.transaction('practices','readwrite');
+  tx.objectStore('practices').add(rec);
+  tx.oncomplete=()=>{say('saved');$('save').disabled=true;$('save').textContent=tr('savedBtn')};
+  tx.onerror=()=>say('noSpace');
+};
+
+function historyItem(p){
+  const loc=LANGS[p.lang||'es'].locale;
+  const d=document.createElement('div');d.className='historyitem';
+  const h=document.createElement('h3');h.textContent=p.title;
+  const badge=document.createElement('span');badge.className='tag';badge.textContent=(p.lang||'es').toUpperCase();h.append(badge);
+  const small=document.createElement('span');small.className='meta';
+  let line=new Date(p.date).toLocaleString(loc)+' · '+tr('secondsUnit',p.seconds);
+  if(p.wpm)line+=' · '+p.wpm+' '+tr('wpmUnit');
+  small.textContent=line;
+  d.append(h,small);
+  if(p.checks){
+    const marks=[];
+    if(p.checks.pauses)marks.push('✓ '+tr('ckPause'));
+    if(p.checks.clear)marks.push('✓ '+tr('ckClear'));
+    if(p.checks.pace)marks.push('✓ '+tr('ckPace'));
+    if(marks.length){const c=document.createElement('div');c.className='meta hnote';c.textContent=marks.join(' · ');d.append(c)}
+  }
+  if(p.note){const n=document.createElement('div');n.className='hnote';n.textContent=tr('noteShort')+': '+p.note;d.append(n)}
+  const a=document.createElement('audio');a.controls=true;
+  const u=URL.createObjectURL(p.audio);historyUrls.push(u);a.src=u;
+  d.append(a);
+  const row=document.createElement('div');row.className='row';
+  const dl=document.createElement('a');dl.className='btn';dl.href=u;
+  dl.download=T[p.lang||'es'].fileName+'-'+p.date.slice(0,10)+'.'+extOf(p.audio);dl.textContent=tr('download');
+  const del=document.createElement('button');del.textContent=tr('del');
+  const ask=document.createElement('span');ask.className='hidden';ask.setAttribute('role','group');
+  const q=document.createElement('strong');q.textContent=tr('confirmDel')+' ';
+  const yes=document.createElement('button');yes.className='primary';yes.textContent=tr('yesDel');
+  const no=document.createElement('button');no.textContent=tr('no');
+  ask.append(q,yes,' ',no);
+  del.onclick=()=>{del.classList.add('hidden');ask.classList.remove('hidden');yes.focus()};
+  no.onclick=()=>{ask.classList.add('hidden');del.classList.remove('hidden');del.focus()};
+  yes.onclick=()=>{
+    const tx=db.transaction('practices','readwrite');
+    tx.objectStore('practices').delete(p.id);
+    tx.oncomplete=renderHistory;
+  };
+  row.append(dl,del,ask);d.append(row);
+  return d;
+}
+function renderHistory(){
+  historyUrls.forEach(u=>URL.revokeObjectURL(u));historyUrls=[];
+  const list=$('historyList');list.replaceChildren();
+  $('exportCsv').disabled=true;
+  if(!db){list.textContent=tr('noHistory');return}
+  const r=db.transaction('practices').objectStore('practices').getAll();
+  r.onsuccess=()=>{
+    const items=r.result.slice().reverse();
+    $('exportCsv').disabled=!items.length;
+    if(!items.length){const e=document.createElement('div');e.className='empty';e.innerHTML=tr('emptyHist');list.append(e);return}
+    const frag=document.createDocumentFragment();
+    items.forEach(p=>frag.append(historyItem(p)));
+    list.append(frag);
+  };
+}
+$('exportCsv').onclick=()=>{
+  if(!db)return;
+  const r=db.transaction('practices').objectStore('practices').getAll();
+  r.onsuccess=()=>{
+    /* Si un texto empieza con = + - @, se le antepone ' para que Excel no lo tome como fórmula */
+    const esc=v=>{let s=String(v==null?'':v);if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+    const rows=r.result.map(p=>[
+      new Date(p.date).toLocaleString(LANGS[p.lang||'es'].locale),(p.lang||'es').toUpperCase(),p.title,p.seconds,
+      p.words==null?'':p.words,p.wpm||'',
+      p.checks&&p.checks.pauses?tr('yes'):'',p.checks&&p.checks.clear?tr('yes'):'',p.checks&&p.checks.pace?tr('yes'):'',p.note||''
+    ]);
+    const csv='\ufeff'+[tr('csvHead'),...rows].map(row=>row.map(esc).join(',')).join('\r\n');
+    const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    const a=document.createElement('a');a.href=u;a.download=tr('csvName');
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),1000);
+  };
+};
+
+/* ============ NAVEGACIÓN ============ */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hidden',s.id!==b.dataset.view));
+  document.querySelectorAll('nav button').forEach(n=>{
+    const on=n===b;n.classList.toggle('active',on);
+    if(on)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current');
+  });
+  if(b.dataset.view==='history')renderHistory();
+  stopVoice();
+});
+
+window.addEventListener('beforeunload',releaseMic);
+
+/* ============ INICIO ============ */
+const savedFont=parseInt(store.get('lcs-font','1'),10);
+fontLevel=Number.isNaN(savedFont)?1:Math.min(SIZES.length-1,Math.max(0,savedFont));
+applyFont();
+guided=store.get('lcs-guided','0')==='1';$('guidedOn').checked=guided;
+$('qPer').value=['1','2','3'].includes(store.get('lcs-qper','2'))?store.get('lcs-qper','2'):'2';
+$('aiKey').value=store.get('lcs-ai-key','');$('aiModel').value=store.get('lcs-ai-model',DEFAULT_MODEL);
+applyLang(store.get('lcs-lang',(navigator.language||'es').toLowerCase().startsWith('en')?'en':'es')==='en'?'en':'es');
+</script>
+</body>
+</html>
